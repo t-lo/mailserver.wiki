@@ -63,7 +63,7 @@ $ ./start_mailserver.sh
 ```
 
 The above script will forward the following TCP ports to the mail server container:
-- 80: HTTP, for letsencrypt's www challenges. We'll assume you do not have a webserver running on your mailserver (see "Issues and Workarounds" below if you do).
+- 80: HTTP, for letsencrypt's www challenges. We'll assume you do not have a webserver running on your mailserver (see [Use custom HTTP / HTTPS ports][Using-custom-ports-for-HTTP---HTTPS] if you do).
   - 443: HTTPS if `METRICS=true` for the monitoring dashboards.
 - 25, 465: SMTP and SMTPS
 - 143, 993: IMAP and IMAPS
