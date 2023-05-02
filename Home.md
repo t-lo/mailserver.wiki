@@ -3,13 +3,13 @@
 To get started, you'll need an internet-connected server as well as a DNS name pointing to it.
 DNS is a requirement for getting letsencrypt certificates.
 
-See the [set-up instructions](Set-up-your-mail-server) for more.
+See the [set-up instructions](01-Set-up-your-mail-server) for more.
 
 ## Operate the mail server
 
 Operations include adding and removing users as well as managing aliases.
 The documentation also covers location of the service configuration files and renewing letsencrypt certificates.
-See the [operations instructions](Operate-the-Mail-Server) for details.
+See the [operations instructions](02-Operate-the-Mail-Server) for details.
 
 ## Mail client settings
 
