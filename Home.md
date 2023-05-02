@@ -1,89 +1,19 @@
-
-# Setting up the mail server
+## Set up the mail server
 
 To get started, you'll need an internet-connected server as well as a DNS name pointing to it.
 DNS is a requirement for getting letsencrypt certificates.
 
 See [Set-up-your-mail-server](Set-up-your-mail-server) for set-up instructions.
 
+## Operate the mail server
 
-## User management: Add or delete users, create aliases
-
-The container ships a few comfort scripts for adding and removing users.
-These scripts reside in the repo's main directory and call implementations inside the container.
-The counterparts inside the container reside in th repo's `scripts/` directory and are added to the container at build time (see `Dockerfile`).
-
-### Add a new user
-
-```shell
-$ ./user.sh add jens@wombathub.de
-Created user 'jens@wombathub.de', generated password is:'0sw;eZxqh(M6mmjlnqu;'.
-```
-**NOTE** Password is *within* the single quotes (`'`). The single quotes are *not* part of the password.
-
-Create users for any of the DOMAIN or ADDITIONAL_DOMAINS you've defined in the server settings.
-For the user's IMAP and SMTP access you can either supply a password or have the script auto-generate one.
-In the latter case the password is printed after the user has been generated.
-
-To add user "meier" with password "12345" to domain "entropiesenke.de", run
-```shell
-$ ./user.sh add meier@entropiesenke.de 12345
-Created user 'meier@entropiesenke.de' with password provided.
-```
-
-## List all users
-
-```shell
-$ ./user.sh list
-```
-
-Displays a list of all users and their inbox sizes.
-
-### Delete a user
-
-```shell
-$ ./user.sh del jens@wombathub.de
-Deleted 'jens@wombathub.de'.
-```
-
-This removes a user and prevents them from accessing the server.
-Optionally, the email inbox (all of the user's emails) can also be deleted.
-If the inbox is not deleted, the user can later be re-created (see `add_user.sh`) to re-enable access.
-
-```shell
-$ ./user.sh del --purge-inbox jens@wombathub.de
-Deleted 'jens@wombathub.de' and purged mail/inboxes/wombathub.de/jens@wombathub.de.
-```
-
-### Manage aliases
-
-User aliases are maintained in `_server_workspace_/etc/postfix/valias` and can be edited directly.
-
-The aliases file's structure is very simple. Each line defines one alias:
-```
-[alias-source-email] [alias-target-user]
-```
-
-While alias sources are complete email addresses - `user@domain` and all domains can be used, alias destinations are limited to user accounts on the mail server's main `DOMAIN`.
-Assuming `DOMAIN=wombathub.de` and `ADDITIONAL_DOMAINS=entropiesenke.de`, this example
-```
-postmaster@entropiesenke.de karl
-abuse@entropiesenke.de karl
-```
-sets up account `karl@wombathub.de` to also receive email for `abuse@entropiesenke.de` and `postmaster@entropiesenke.de`.
-The account `karl@wombathub.de` must of course exist for this to work.
-
-**Update the aliases after changing `_server_workspace_/etc/postfix/valias` by running**
-```
-$ ./user.sh update-aliases
-```
+Operations include adding and removing users as well as managing aliases.
+See [Operate-the-Mail-Server](Operate-the-Mail-Server) for details.
 
 ## Mail client settings
 
-**Server settings**
-
 The server supports plain SMTP (enforces STARTTLS), SMTP over SSL, IMAP, and IMAP over SSL.
-- The mail server (for both sending and receiving) is `HOSTNAME`.
+- The server name (for both sending and receiving) is `HOSTNAME`.
 - SMTP:
   - Port 25 w/ STARTTLS
   - Port 465 w/ SSL/TLS
@@ -92,29 +22,6 @@ The server supports plain SMTP (enforces STARTTLS), SMTP over SSL, IMAP, and IMA
   - Port 993 w/ SSL/TLS
 
 Either "plain" or "login" login is supported. Username is the full `user@domain` name supplied to `user.sh add ...`. Password is the password provided (or generated).
-
-
-## Automatically start the mailserver at boot
-
-The repository includes systemd unit files to automatically start the mailserver at boot time. The unit files assume the mailserver resides in `/opt/mailserver`.
-
-If you use custom ports for HTTP and HTTPS edit `systemd/mailserver.service` and add the ports as positional arguments to `ExecStart=/opt/mailserver/start_mailserver.sh`.
-
-First, make sure both mailserver and monitoring are stopped. Then copy the unit files to `/etc`:
-```shell
- $ cp systemd/ /etc/systemd/system/
-```
-Now update systemd with the new unit files:
-
-```shell
-$ systemd daemon-reload
-```
-Lastly, enable the mailserver service and (if you're using it) the monitoring service:
-```shell
-$ systemd enable --now mailserver
-$ systemd enable --now mailserver-monitoring
-```
-
 
 ## Issues and Workarounds
 
