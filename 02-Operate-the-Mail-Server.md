@@ -22,6 +22,13 @@ $ ./user.sh add meier@entropiesenke.de 12345
 Created user 'meier@entropiesenke.de' with password provided.
 ```
 
+### Change a user's password
+
+```shell
+$ ./user.sh passwd jens@wombathub.de 23456
+Updated password for user 'jens@wombathub.de'.
+```
+
 ### List all users
 
 ```shell
