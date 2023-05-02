@@ -22,7 +22,7 @@ $ ./user.sh add meier@entropiesenke.de 12345
 Created user 'meier@entropiesenke.de' with password provided.
 ```
 
-## List all users
+### List all users
 
 ```shell
 $ ./user.sh list
