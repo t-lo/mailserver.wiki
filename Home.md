@@ -26,7 +26,7 @@ Either "plain" or "login" login is supported. Username is the full `user@domain`
 
 ## Issues and Workarounds
 
-* [Use custom HTTP / HTTPS ports](Using-custom-ports-for-HTTP---HTTPS) e.g. when the mailserver's host system already runs a web server
+* [Use custom HTTP / HTTPS ports](Use-custom-ports-for-HTTP---HTTPS) e.g. when the mailserver's host system already runs a web server
 
 ## Build the container
 
