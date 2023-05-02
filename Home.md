@@ -46,6 +46,12 @@ More details at the [monitoring page](Mailserver-Monitoring).
 
 * [Use custom HTTP / HTTPS ports](Use-custom-ports-for-HTTP---HTTPS) e.g. when the mailserver's host system already runs a web server
 
+# Contributing
+
+Check out the [repository layout](Repository-Layout) to get started.
+If you'd like to work on a feature please state so in the corresponding [feature issue](https://github.com/t-lo/mailserver/issues?q=is%3Aissue+is%3Aopen+label%3Afeature).
+Please create a new issue if none exists for the feature you're aiming to implement.
+
 ## Build the container
 
 A `Dockerfile` is provided with this repo. (Re-)Build the container by issuing
