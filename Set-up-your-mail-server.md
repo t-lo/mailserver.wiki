@@ -1,4 +1,9 @@
-## Set up your mail server
+Check out this repository to the directory you want the mailserver to operate from. A good choice is `/opt/mailserver`.
+```shell
+$ cd /opt
+$ git clone https://github.com/t-lo/mailserver.git
+$ cd mailserver
+```
 
 Copy the skeleton `settings.env.empty` to `settings.env`, then edit the file and fill in variables that have no default value set.
 Note that your mail server `HOSTNAME` does not necessarily need to be a member of `DOMAIN` - `mail.t-lo.net` can happily serve mails for users of domain `wombathub.de`.
