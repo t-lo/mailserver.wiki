@@ -11,7 +11,12 @@ Operations include adding and removing users as well as managing aliases.
 The documentation also covers location of the service configuration files and renewing letsencrypt certificates.
 See the [operations instructions](02-Operate-the-Mail-Server) for details.
 
-## Mail client settings
+Information on individual services can be found on the respective services pages:
+- [fail2ban)(Service-fail2ban)
+- [IMAP / Dovecot](Service-IMAP---Dovecot)
+- [SMTP / Postfix](Service-SMTP---postfix)
+
+### Mail client settings
 
 The server supports plain SMTP (enforces STARTTLS), SMTP over SSL, IMAP, and IMAP over SSL.
 - The server name (for both sending and receiving) is `HOSTNAME`.
@@ -23,6 +28,19 @@ The server supports plain SMTP (enforces STARTTLS), SMTP over SSL, IMAP, and IMA
   - Port 993 w/ SSL/TLS
 
 Either "plain" or "login" login is supported. Username is the full `user@domain` name supplied to `user.sh add ...`. Password is the password provided (or generated).
+
+## Monitoring suite
+
+mailserver ships with a comprehensive monitoring suite.
+The suite uses stock Grafana and Prometheus containers and wires these up to the mailserver container.
+A number of dashboards are shipped and provisioned to Grafana, including:
+- A main dashboard with most important metrics from all service dashboards below
+- SMTP server dashboard (Postfix)
+- IMAP server dashboard (Dovecot)
+- Fail2Ban dashboard
+- Server DNS health dashboard w/ copy-paste-able text for creating SPF. DKIM, and DMARC text records
+
+More details at the [monitoring page](Mailserver-Monitoring).
 
 ## Issues and Workarounds
 
