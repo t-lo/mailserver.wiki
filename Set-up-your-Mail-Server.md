@@ -136,3 +136,25 @@ Now it's time to run the DNS test again:
 ./dns_check.sh
 ```
 More complex checks are available via e.g.https://www.checktls.com/TestReceiver and https://mxtoolbox.com/dnscheck.aspx.
+
+
+## Automatically start the mailserver at boot
+
+The repository includes systemd unit files to automatically start the mailserver at boot time. The unit files assume the mailserver resides in `/opt/mailserver`.
+
+If you use custom ports for HTTP and HTTPS edit `systemd/mailserver.service` and add the ports as positional arguments to `ExecStart=/opt/mailserver/start_mailserver.sh`.
+
+First, make sure both mailserver and monitoring are stopped. Then copy the unit files to `/etc`:
+```shell
+ $ cp systemd/ /etc/systemd/system/
+```
+Now update systemd with the new unit files:
+
+```shell
+$ systemd daemon-reload
+```
+Lastly, enable the mailserver service and (if you're using it) the monitoring service:
+```shell
+$ systemd enable --now mailserver
+$ systemd enable --now mailserver-monitoring
+```
