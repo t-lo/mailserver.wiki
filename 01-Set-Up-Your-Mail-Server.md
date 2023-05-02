@@ -14,16 +14,19 @@ DOMAIN=
 # Hostname of the mail server. A valid DNS name entry must exist and point to this server's IP address.
 HOSTNAME=
 
-# Administrative email address for Letsencrypt certificate requests.
-ADMIN_EMAIL=
-
-# Comma-separated list of additiona domain names for which this server will accept mail.
-# Also known as "virtual domains".
-ADDITIONAL_DOMAINS=
+# Initial SMTP / IMAP password of the admin / postmaster account.
+ADMIN_USER_INITIAL_PASSWORD=
 ```
 
 **NOTE** this is a docker environment file. Do not use quotation marks around values as these will become part of the value. <br/>
 Use e.g. `HOSTNAME=mymail.mydomain.tld`, not `HOSTNAME="mymail.mydomain.tld"`.
+
+Optionally, add additional domains served by the mailserver:
+```
+# Comma-separated list of additiona domain names for which this server will accept mail.
+# Also known as "virtual domains".
+ADDITIONAL_DOMAINS=
+```
 
 By default, metrics / monitoring is enabled.
 If you want to disable it, set
@@ -36,6 +39,12 @@ Set the password with:
 ```
 GF_SECURITY_ADMIN_PASSWORD=
 ```
+
+If you like, change the username of the default admin / postmaster user by updating:
+```
+ADMIN_USER=postmaster
+```
+to something else.
 
 ## Set up DNS for your mailserver
 
@@ -73,6 +82,8 @@ Initial start-up can take a few minutes since it requests letsencrypt certificat
 Subsequent start-ups will be much faster.
 Furthermore, the script binds the local `_server_workspace_` directory into the container for all stateful data, and it passes the `settings.env` environment into the container.
 For instance, letsencrypt certificates for the mail service are stored in `_server_workspace_/etc/letsencrypt`.
+
+First start will also create the postmaster user and a respective inbox.
 
 If you configured monitoring (`METRICS=true`), also start the monitoring container:
 ```shell
