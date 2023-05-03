@@ -38,25 +38,11 @@ More details are available on the [Mailserver architecture](Mailserver-architect
 
 ## Monitoring suite
 
-The Mailserver ships with a comprehensive monitoring suite.
+The Mailserver ships with a comprehensive monitoring suite to monitor all included services.
 The suite uses stock Grafana and Prometheus containers and wires these up to the mailserver container.
 A Pushserver is included to allow the mailserver container to publish additional statistics from a script.
 
-The followong stats are exported:
-- Dovecot statistics via [Dovecot's built-in OpenMetrics server](https://doc.dovecot.org/configuration_manual/stats/openmetrics/)
-- Postfix stats via [postfix_exporter](https://github.com/kumina/postfix_exporter/)
-- Fail2ban metrics via [fail2ban-prometheus-exporter](https://gitlab.com/hectorjsmith/fail2ban-prometheus-exporter/)
-- Additional stats via pushgateway using a [custom script](https://github.com/t-lo/mailserver/blob/main/scripts/custom_stats.sh)
-  - inbox sizes
-  - postmaster unread emails
-  - [DNS health and SPF, DMARC, DKIM example entries](https://github.com/t-lo/mailserver/blob/main/scripts/dns_sanity.sh) for copy+pasting
-
-A number of dashboards are shipped and provisioned to Grafana, including:
-- A main dashboard with most important metrics from all service dashboards below
-- SMTP server dashboard (Postfix)
-- IMAP server dashboard (Dovecot)
-- Fail2Ban dashboard
-- Server DNS health dashboard w/ copy-paste-able text for creating SPF. DKIM, and DMARC text records
+A number of pre-configured dashboards for all services as well as a "home" dashboard with selected metrics from all services are shipped and provisioned to the Grafana container.
 
 More details at the [monitoring page](Mailserver-Monitoring).
 
