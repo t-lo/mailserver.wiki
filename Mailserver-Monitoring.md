@@ -5,7 +5,7 @@ The suite is active by default but can be deactivated by setting `METRICS=false`
 The suite uses stock Grafana and Prometheus containers and wires these up to the mailserver container.
 A Pushserver is included to allow the mailserver container to publish additional statistics from a script.
 
-!()[https://raw.githubusercontent.com/t-lo/mailserver/main/docs/architecture_full.png]
+![Full architecture diagram of mailserver and monitoring containers](https://raw.githubusercontent.com/t-lo/mailserver/main/docs/architecture_full.png)
 
 ## Components
 
@@ -16,7 +16,7 @@ A Pushserver is included to allow the mailserver container to publish additional
 - Fail2Ban dashboard
 - Server DNS health dashboard w/ copy-paste-able text for creating SPF. DKIM, and DMARC text records
 
-!(Home dashboard)[https://raw.githubusercontent.com/t-lo/mailserver/main/docs/dashboard.png]
+![Screenshot of the Home dashboard](https://raw.githubusercontent.com/t-lo/mailserver/main/docs/dashboard.png)
 
 ### Prometheus
 
