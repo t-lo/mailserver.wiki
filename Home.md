@@ -33,7 +33,7 @@ The Mailserver includes pre-configured services:
 - Fail2ban for monitoring Postfix, Dovecot, and (optionally) Grafana logs.
   Fail2ban runs inside the Mailserver container in a separate network namespace and therefore should not affect connections on the Host.
 
-More details are available on the Mailserver architecture page.
+More details are available on the [Mailserver architecture](Mailserver-architecture) page.
 
 
 ## Monitoring suite
