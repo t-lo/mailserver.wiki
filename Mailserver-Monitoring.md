@@ -16,6 +16,8 @@ A Pushserver is included to allow the mailserver container to publish additional
 - Fail2Ban dashboard
 - Server DNS health dashboard w/ copy-paste-able text for creating SPF. DKIM, and DMARC text records
 
+!(Home dashboard)[https://raw.githubusercontent.com/t-lo/mailserver/main/docs/dashboard.png]
+
 ### Prometheus
 
 ### Pushgateway
