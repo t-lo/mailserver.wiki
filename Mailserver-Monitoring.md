@@ -5,7 +5,7 @@ The suite is active by default but can be deactivated by setting `METRICS=false`
 The suite uses stock Grafana and Prometheus containers and wires these up to the mailserver container.
 A Pushserver is included to allow the mailserver container to publish additional statistics from a script.
 
-![](https://raw.githubusercontent.com/t-lo/mailserver/main/docs/architecture_full.png)
+!()[https://raw.githubusercontent.com/t-lo/mailserver/main/docs/architecture_full.png]
 
 ## Components
 
