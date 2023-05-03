@@ -79,6 +79,10 @@ $ ./user.sh update-aliases
 ## Backup and restore
 
 All state including configuration, mail user accounts, mailbox contents, and logfiles, resides in `_server_workspace_`.
-For backup, simply create an archive of `_server_workspace_`.
-For restore, create a fresh git clone of the mailserver repo, change into the mailserver repo's directory, unpack your archived backup to `_server_workspace_`, and start the mailserver (either via systemd or via `start_mailserver.sh`).
+
+*  For backup, simply create an archive of `_server_workspace_`.
+*  For restore
+   * create a fresh git clone of the mailserver repo, change into the mailserver repo's directory
+   * unpack your archived backup to `_server_workspace_`
+   * start the mailserver (either via systemd or via `start_mailserver.sh`).
 
