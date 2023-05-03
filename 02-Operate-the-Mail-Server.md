@@ -76,6 +76,11 @@ The account `karl@wombathub.de` must of course exist for this to work.
 $ ./user.sh update-aliases
 ```
 
+## Renew certificates
+
+Letsencrypt will send an email notification to the postmaster address configured in `settings.env`, `ADMIN@DOMAIN`, prior to certificates expiring.
+To renew certificates, restart the mail server - renewals are performed automatically at each start.
+
 ## Backup and restore
 
 All state including configuration, mail user accounts, mailbox contents, and logfiles, resides in `_server_workspace_`.
@@ -86,3 +91,22 @@ All state including configuration, mail user accounts, mailbox contents, and log
    * unpack your archived backup to `_server_workspace_`
    * start the mailserver (either via systemd or via `start_mailserver.sh`).
 
+## Migrate existing mailboxes
+
+If users have an existing mailbox in Maildir format, the mailbox contents can be migrated to an account on Mailserver.
+The steps below discuss migration to a new user; similar steps can be taken to merge a Maildir backup into the mailbox of an existing user.
+
+1. Create a new Mailserver user which we'll use as destination for the mailbox backup.
+   The user does not need to have the same email address as for the mailbox we're restoring.
+   `<domain>` can be any domain served by the Mailserver (either `DOMAIN` or one of `ADDITIONAL_DOMAINS` from `settings.env`).
+   ```shell
+   ./user.sh add <user>@<domain>
+   ```
+2. In the mailbox **backup** delete all `dovecot*` files from `Maildir/`.
+   This will cause Mailserver's dovecot to re-index after we've put the raw email files into the user'
+3. Create the user mailbox directory at `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/`.
+   This directory won't exist if the user never logged in via IMAP.
+4. Copy the backup `Maildir/` to `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/`.
+   The destination `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/Maildir/` should now contain standard maildir directories and files like `cur/`, `new/`, `Sent/` etc. as well as all backed up emails.
+5. Change ownership of the mailbox directory `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/` and all subdirectories recursively to `2001:root`. This is the user ID of the in-container mailbox user and will allow dovecot to write to this directory.
+6. Log in with the new user account via IMAP to trigger dovecot to re-create the Maildir index files.
