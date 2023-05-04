@@ -40,6 +40,8 @@ Either "plain" or "login" login is supported. Username is the full `user@domain`
 
 ## Mailserver architecture
 
+This discusses internal services, file system layout, and related information.
+
 The Mailserver includes pre-configured services:
 - Postfix for handling SMTP[S]
 - Dovecot for IMAP[S]
