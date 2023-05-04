@@ -86,6 +86,11 @@ To renew certificates, restart the mail server - renewals are performed automati
 All state including configuration, mail user accounts, mailbox contents, and logfiles, resides in `_server_workspace_`.
 
 *  For backup, simply create an archive of `_server_workspace_`.
+   * `_server_workspace_/etc` has all service configuration, mail users, and passwords. It also contains DKIM keys.
+   * `_server_workspace_/mail` has all mailboxes and sieve scripts.
+   * If you use monitoring:
+      * `_server_workspace_/prometheus-data` and `_server_workspace_/prometheus-pushgateway` hold all metrics collected by Prometheus.
+      * `_server_workspace_/var/lib/grafana/` has Grafana state.
 *  For restore
    * create a fresh git clone of the mailserver repo, change into the mailserver repo's directory
    * unpack your archived backup to `_server_workspace_`
@@ -122,4 +127,3 @@ For a server-side migration of an user's sieve scripts
 2. Create a file in `sieve/`, e.g. `sieve/restored-filter`, and put the user's sieve script into this file.
 3. Cerate a symbolic link `.dovecot.sieve -> sieve/restored-filter`
 4. Ensure all sieve files and directories are owned by user Id `2001`
-   
