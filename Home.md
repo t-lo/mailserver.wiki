@@ -3,6 +3,7 @@ Welcome to 'Mailserver'!
 This project provides a full-featured email server with a strong focus on simplified set-up and ease of operation.
 
 Features included are:
+* SMTP[s] and IMAP[s] servers, with managesieve for server-side IMAP filtering
 * Fully automated set-up based on very few settings
   * certificates generation is automated, as is renewal (just restart the service)
   * SPF, DKIM, and DMARC integrated by default - helpers are available to guide you through DNS set-up
