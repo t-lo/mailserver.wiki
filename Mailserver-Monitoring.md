@@ -7,6 +7,10 @@ A Pushserver is included to allow the mailserver container to publish additional
 
 ![Full architecture diagram of mailserver and monitoring containers](https://raw.githubusercontent.com/t-lo/mailserver/main/docs/architecture_full.png)
 
+The monitoring containers only connect to a private network to access the mailserver metrics.
+Caddy, the HTTP server in the mailserver container, proxies HTTPS to Grafana.
+The monitoring containers are otherwise not internet accessible, nor can the containers access the internet.
+
 ## Components
 
 ### Grafana
