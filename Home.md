@@ -22,7 +22,7 @@ See the [set-up instructions](01-Set-up-your-mail-server) for more.
 
 Operations docs include day-to-day tasks like adding and removing users, managing aliases, changing users' passwords etc.
 It also includes backup and restore instructions, and there's a section on importing existing mailboxes.
-The documentation covers location of the service configuration files and mailboxes, and renewing letsencrypt certificates.
+The documentation also covers renewing letsencrypt certificates.
 See the [operations instructions](02-Operate-the-Mail-Server) for details.
 
 ## Mail client settings
