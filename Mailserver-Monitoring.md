@@ -20,11 +20,15 @@ The monitoring containers are otherwise not internet accessible, nor can the con
 - Fail2Ban dashboard
 - Server DNS health dashboard w/ copy-paste-able text for creating SPF. DKIM, and DMARC text records
 
+Grafana state is stored at `_server_workspace_/var/lib/grafana/`.
+
 ![Screenshot of the Home dashboard](https://raw.githubusercontent.com/t-lo/mailserver/main/docs/dashboard.png)
 
-### Prometheus
 
-### Pushgateway
+### Prometheus and Pushgateway
+
+State is stored at `_server_workspace_/prometheus-data` and `_server_workspace_/prometheus-pushgateway`.
+
 
 ## Statistics
 
