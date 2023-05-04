@@ -110,3 +110,16 @@ The steps below discuss migration to a new user; similar steps can be taken to m
    The destination `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/Maildir/` should now contain standard maildir directories and files like `cur/`, `new/`, `Sent/` etc. as well as all backed up emails.
 5. Change ownership of the mailbox directory `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/` and all subdirectories recursively to `2001:root`. This is the user ID of the in-container mailbox user and will allow dovecot to write to this directory.
 6. Log in with the new user account via IMAP to trigger dovecot to re-create the Maildir index files.
+
+### Migrate Sieve script
+
+The easiest way to migrate a user's sieve script is to use a mail client which supports managesieve, connect to the mail server, create a new sieve filter in the mail client, and paste the user's sieve script there.
+
+On the server, Mailserver sieve scripts are located at `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/sieve`. `sieve` can either be a file or a directory. There's a symlink `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/.dovecot.sieve` which determines which (or if any) sieve script is active - only one script can be active at a time. If `sieve` is a file, `.dovecot.sieve` usually just points to `sieve`. If `sieve` is a directory, `.dovecot.sieve` points to the active sieve script file in the directory.
+
+For a server-side migration of an user's sieve scripts
+1. Create a directory `_server_workspace_/mail/inboxes/<domain>/<user>@<domain>/sieve/` if it sies not exist.
+2. Create a file in `sieve/`, e.g. `sieve/restored-filter`, and put the user's sieve script into this file.
+3. Cerate a symbolic link `.dovecot.sieve -> sieve/restored-filter`
+4. Ensure all sieve files and directories are owned by user Id `2001`
+   
