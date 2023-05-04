@@ -76,7 +76,7 @@ The above script will forward the following TCP ports to the mail server contain
   - 443: HTTPS if `METRICS=true` for the monitoring dashboards.
 - 25, 465: SMTP and SMTPS
 - 143, 993: IMAP and IMAPS
-
+- 4190 for managesieve
 
 Initial start-up can take a few minutes since it requests letsencrypt certificates, generates DKIM keys, and calculates DH parameters for postfix' TLS connections to other SMTP servers.
 Subsequent start-ups will be much faster.
