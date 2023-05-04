@@ -39,9 +39,13 @@ More details are available on the [Mailserver architecture](Mailserver-architect
 
 ## Monitoring suite
 
-The Mailserver ships with a comprehensive monitoring suite to monitor all included services.
+The Mailserver ships with an optional, comprehensive monitoring suite to monitor all included services.
 The suite uses stock Grafana and Prometheus containers and wires these up to the mailserver container.
 A Pushserver is included to allow the mailserver container to publish additional statistics from a script.
+
+The monitoring containers only connect to a private network to access the mailserver metrics.
+Caddy, the HTTP server in the mailserver container, proxies HTTPS to Grafana.
+The monitoring containers are otherwise not internet accessible, nor can the containers access the internet.
 
 A number of pre-configured dashboards for all services as well as a "home" dashboard with selected metrics from all services are shipped and provisioned to the Grafana container.
 
