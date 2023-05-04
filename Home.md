@@ -1,3 +1,15 @@
+Welcome to 'Mailserver'!
+
+This project provides a full-featured email server with a strong focus on simplified set-up and ease of operation.
+
+Features included are:
+* Fully automated set-up based on very few settings
+  * certificates generation is automated, as is renewal (just restart the service)
+  * SPF, DKIM, and DMARC integrated by default - helpers are available to guide you through DNS set-up
+  * Fail2Ban integrated to auto-ban offending IP addresses based on mail server log entries
+  * Basic user handling (add/list/delete, change password, manage aliases)
+* Optional monitoring suite with "landing page" summary dashboard as well as detailed dashboards for SMTP server, IMAP server, Fail2Ban, and DNS sanity
+
 ## Set up the mail server
 
 To get started, you'll need an internet-connected server as well as a DNS name pointing to it.
