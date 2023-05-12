@@ -1,4 +1,4 @@
-Welcome to 'Mailserver'!
+Welcome to 'Mailserver' - a no pain, minimal configuration, full-featured mail server.
 
 This project provides a full-featured email server with a strong focus on simplified set-up and ease of operation.
 
@@ -69,6 +69,15 @@ More details at the [monitoring page](Mailserver-Monitoring).
 ## Issues and Workarounds
 
 * [Use custom HTTP / HTTPS ports](Use-custom-ports-for-HTTP---HTTPS) e.g. when the mailserver's host system already runs a web server
+
+## Integrating with other services
+
+The mailserver can easily be extended with other services.
+Recipes for often desired services are collected in the [contrib](https://github.com/t-lo/mailserver/tree/main/contrib) folder. 
+While these aren't as automated as the core mailserver, the recipes aim to make the set-up of additional services as easy as possible.
+
+Currently, this includes:
+* [mailman3](https://github.com/t-lo/mailserver/tree/main/contrib/mailman) via a docker-compose set-up
 
 # Contributing
 
