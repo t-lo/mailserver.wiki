@@ -11,6 +11,24 @@ Features included are:
   * Basic user handling (add/list/delete, change password, manage aliases)
 * Optional monitoring suite with "landing page" summary dashboard as well as detailed dashboards for SMTP server, IMAP server, Fail2Ban, and DNS sanity
 
+## Requirements
+
+**For the base mailserver**
+* An internet connected server, ideally one you control reverse DNS (PTR record) for.
+  PTR is not a requirement but a strong recommendation - if you don't have control over PTR you're more likely to be classified as spammer.
+* Control over a domain to serve mails for, as well as a hostname to point to your server's IP 
+
+* About 1GB of RAM (less RAM wasn't tested; please let us know if you use mailserver with less!)
+* 10GB of storage (total - for OS, containers, and mailboxes)
+* While single core machines will work, 2 cores are recommended.
+
+**For the monitoring suite**
+* 2 cores or more
+* 2GB - 4GB of RAM
+* 15GB of storage (prometheus & pushgateway state)
+
+If you run additional services (like e.g. the [mailman3 contrib](https://github.com/t-lo/mailserver/tree/main/contrib/mailman)) aim for 4GB rather than 2GB of RAM.
+
 ## Set up the mail server
 
 To get started, you'll need an internet-connected server as well as a DNS name pointing to it.
