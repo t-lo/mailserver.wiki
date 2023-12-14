@@ -1,4 +1,4 @@
-This page is WIP.
+## Mailserver 1.2.0 and higher
 
 - `/` - shell scripts for starting mailserver and monitoring and for interacting with the container (e.g. [user management](02-Operate-the-Mail-Server#user-management-add-or-delete-users-create-aliases)). Also, `Dockerfile` for building the container.
 - `caddy/` - Caddy config files; copied into the container at container build time.
