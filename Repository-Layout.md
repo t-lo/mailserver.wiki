@@ -10,5 +10,9 @@ This page is WIP.
 - `postfix/` - Postfix config files; copied into the container at container build time.
 - `prometheus/` - Prometheus configuration (data sources).
 - `scripts/` - In-container scripts and the entrypoint script; copied into the container at container build time.
-- `systemd/` - Systemd service units for starting mailserver and monitoring at system boot.
+- `systemd/` - Systemd service units for starting mailserver, monitoring internal networking, and all monitoring services at system boot. Also contains wrapper shell scripts to start mailserver and monitoring services.
 
+## Mailserver 1.1.3 and lower
+
+- `/` - also contained shell scripts for starting mailserver and monitoring. Multiple monitoring containers were started as background jobs in a single shell script.
+- `systemd/` - Did not contain start wrapper scripts for mailserver and monitoring services. Used a single service file for all monitoring services.
