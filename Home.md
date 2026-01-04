@@ -12,6 +12,7 @@ Features included are:
 * Optional monitoring suite with "landing page" summary dashboard as well as detailed dashboards for SMTP server, IMAP server, Fail2Ban, and DNS sanity
 
 ## Upgrade notes
+* Mailserver 1.4.0 upgrades Dovecot to 2.4. This includes major changes in the dovecot configuration syntax, introduced by upstream in that version. Mailserver dovecot configuration must be migrated during the update. See https://github.com/t-lo/mailserver/wiki/Upgrade-to-1.4.x-(Dovecot-2.4.x)-from-1.3.x-or-lower for a migration guide.
 * Mailserver 1.3.0 upgrades [mailman3 contrib](https://github.com/t-lo/mailserver/tree/main/contrib/mailman) to version 0.5, which requires Postgres 16. If you use the mailman contrib you need to upgrade the database manually. See the [mailserver 1.3.0 mailman upgrade docs](Upgrade-mailman-contrib-from-mailserver-1.2.x-or-lower-to-mailserver-1.3.0) for more information.
 * Mailserver 1.2.0 introduces breaking changes and needs manual migration when upgrading from 1.1.3 or lower. Check out the [upgrade to 1.2.0 documentation](Upgrade-from-from-Mailserver-1.1.3-or-lower-to-to-Mailserver-1.2.x) for more information.
 
