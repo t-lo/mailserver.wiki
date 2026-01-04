@@ -1,3 +1,15 @@
+## Manage "trickle" destination domains
+
+The mailserver will throttle larger amounts of messages sent to specific domains, such as `gmail.com` or `outlook.com`, to prevent over-eager SPAM detectors from triggering.
+By default, only 3 messages per minute will be sent.
+This can impact receive times for users on these domains, particularly in combination with the "mailman" e-mail list contrib.
+
+The "trickle" transport is handles entirely by postfix; it's defined in [`master.cf`](https://github.com/t-lo/mailserver/blob/main/postfix/master.cf#L35) and activated in [`main.cf`](https://github.com/t-lo/mailserver/blob/main/postfix/main.cf.tmpl#L21).
+Removing the transport from `main.cf` (in `_server_workspace_/etc/postfix/main.cf`) will deactivate this feature.
+
+"trickle" destination domains are managed in [`transports`](https://github.com/t-lo/mailserver/blob/main/postfix/transport); this file comes with sensible defaults.
+Domains can be added / removed by editing `_server_workspace_/etc/postfix/transports` accordingly and restarting the mailserver container.
+
 ## User management: Add or delete users, create aliases
 
 The container ships a few comfort scripts for adding and removing users.
