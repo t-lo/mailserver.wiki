@@ -7,9 +7,11 @@ To update:
 3. Update VERSION to use mailserver v1.4.0
 4. CAREFULLY replace your mailserver's `_server_workspace_/etc/dovecot/...` configuration with the release's `dovecot/...`:
    1. If you did not modify any of the files, it's safe to delete
-      `_server_workspace_/etc/dovecot/...`
-      and just copy the release's `dovecot/...` to
-      `_server_workspace_/etc/dovecot/...`.
+      - `_server_workspace_/etc/dovecot/dovecot.conf`
+      - `_server_workspace_/etc/dovecot/conf.d/`
+
+      Make sure to keep `users` / `passwd` though.
+      Then copy the release's `dovecot/...` to `_server_workspace_/etc/dovecot/...`.
    2. If you made modifications in files shipped with mailserver, you
       will need to port these to the new syntax.
    3. If you made modifications in default config files shipped with
