@@ -4,7 +4,7 @@ To update:
 
 1. Stop the mailserver: `systemctl stop mailserver`
 2. Back up your mailserver's state `_server_workspace_`.
-3. Update VERSION to use mailserver v1.4.0 and / or run `git pull --rebase && git checkout mailserver-v1.4.2` depending on whether you use
+3. Update `VERSION` to use mailserver v1.4.0 and / or run `git pull --rebase && git checkout mailserver-v1.4.2` depending on whether you use
    a release tarball or the git repo directly. 
 4. CAREFULLY replace your mailserver's `_server_workspace_/etc/dovecot/...` configuration with the release's `dovecot/...`:
    1. If you did not modify any of the files, it's safe to delete
