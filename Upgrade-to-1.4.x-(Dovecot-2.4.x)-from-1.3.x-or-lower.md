@@ -3,7 +3,7 @@ Release 1.4.x includes a breaking change, as upstream Dovecot 2.4 significantly 
 To update:
 
 1. Stop the mailserver: `systemctl stop mailserver`
-2. Back up `_server_workspace_/etc/dovecot`.
+2. Back up your mailserver's state `_server_workspace_`.
 3. Update VERSION to use mailserver v1.4.0
 4. CAREFULLY replace your mailserver's `_server_workspace_/etc/dovecot/...` configuration with the release's `dovecot/...`:
    1. If you did not modify any of the files, it's safe to delete
